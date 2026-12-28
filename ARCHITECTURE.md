@@ -40,5 +40,13 @@ Java 21, Spring Boot 3.5, Maven wrapper, PostgreSQL 16 with PostGIS (extension e
 - Do not expose a `JdbcTemplate` bean for the lookup pool: Spring Boot would back off its own, and every `@Autowired JdbcTemplate` would silently run as the cross-tenant lookup role.
 - Open change requests: a disabled user keeps a valid token until it expires (CHG-003); no login rate limiting or lockout (CHG-004).
 
+## Ingestion (US-004)
+- `POST /api/v1/ingest/events` takes one event per request and authenticates with `X-Source-Key`, not a user token. 64 KB limit. The body is retained byte for byte.
+- The tenant comes from the key, found through `eam_login_lookup` (column grant on `integration_sources`).
+- `raw_events` and `raw_event_conflicts` are immutable (no UPDATE grant, plus a trigger) and kept indefinitely.
+- The source is provisioned at startup from `EAM_SCADA_SOURCE_ID`, `EAM_SCADA_TENANT_ID`, `EAM_SCADA_KEY`. Changing the key rotates it. Only the configured key works: unsetting it, or changing the source or tenant, disables the old one at startup. A revoked source is never revived.
+- No rate limit in the pilot (owner decision 2026-12-28). One is required before any real utility feed.
+- Replay the mock feed: `EAM_SCADA_KEY=... node scripts/fixtures/send-scada-mock.mjs`.
+
 ## Not yet wired
 The `EntityManagerHolder` branch of `TenantContextHolder` (re-applying the tenant to an already-open JPA transaction) is covered by `RlsCanaryIT.settingTenantInsideAnOpenTransactionTakesEffect`; re-verify once the first JPA write path exists.

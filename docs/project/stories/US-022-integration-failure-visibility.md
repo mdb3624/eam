@@ -49,3 +49,7 @@ Scenario: Degraded state does not imply asset normalcy
 
 ## Decision Log
 - None yet.
+
+## Carried in from CHG-012 (owner decision 2026-12-28)
+
+`docs/changes/CHG-012-us-004-source-change-visibility-and-dedup.md`: the status screen must show when a source has no working key and must not lose a revoked source's retained events; decide whether duplicate detection spans replaced sources. BA to fold these into the ACs before Gate 1.

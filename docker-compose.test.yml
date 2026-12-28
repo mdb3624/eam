@@ -38,6 +38,9 @@ services:
       DB_LOGIN_PASSWORD: eam_login
       # Test-only secret (>= 32 bytes). Never reuse outside the test stack.
       EAM_JWT_SECRET: eam-test-stack-jwt-secret-not-for-production-use
+      # Empty unless exported in the shell: no source means every delivery is 401.
+      EAM_SCADA_TENANT_ID: ${EAM_SCADA_TENANT_ID:-}
+      EAM_SCADA_KEY: ${EAM_SCADA_KEY:-}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9191/actuator/health"]
       interval: 10s

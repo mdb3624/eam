@@ -9,7 +9,7 @@ Source: `docs/requirements/` (BRD v1.0, MVP Scope and Delivery Baseline, MVP Sco
 | US-001 | User Login and Role-Based Access | EPIC-01 Platform Foundation | All personas | FULL_STACK | DONE |
 | US-002 | Canonical Asset Record and Search | EPIC-01 Platform Foundation | Maria Alvarez | FULL_STACK | DONE |
 | US-003 | Audit Trail for Record and Privileged Actions | EPIC-01 Platform Foundation | Sam Whitfield | FULL_STACK | DRAFT |
-| US-004 | Ingest and Retain Raw Source Event | EPIC-02 Integration & Events | Sam Whitfield | FULL_STACK | DRAFT |
+| US-004 | Ingest and Retain Raw Source Event | EPIC-02 Integration & Events | Sam Whitfield | FULL_STACK | CODE_REVIEW |
 | US-005 | Normalize Event into Canonical Model (Idempotent) | EPIC-02 Integration & Events | Maria Alvarez | BACKEND_ONLY | DRAFT |
 | US-006 | Map Source Asset Identifier to Canonical Asset ID | EPIC-02 Integration & Events | Maria Alvarez | FULL_STACK | DRAFT |
 | US-007 | Asset Map and Location Display | EPIC-03 GIS & Asset Context | Maria Alvarez | FULL_STACK | DRAFT |
@@ -44,7 +44,7 @@ Source: `docs/requirements/` (BRD v1.0, MVP Scope and Delivery Baseline, MVP Sco
 ## Status Key
 `DRAFT` → `READY_FOR_DESIGN` → `DESIGN_APPROVED` → `IN_DEVELOPMENT` → `CODE_REVIEW` → `REVIEW_PASSED` → `LIBRARIAN_VERIFICATION` → `DONE`
 
-All 22 stories are currently `DRAFT`, pending story-owner (Mike Barnes) approval of their Acceptance Criteria per the BA Governance Gate (`docs/roles/BUSINESS_ANALYST.md`) — that approval is what flips each to `READY_FOR_DESIGN` and hands off to ARCHITECT.
+US-004 is `CODE_REVIEW`; other stories without a later status in the table are `DRAFT`, pending story-owner (Mike Barnes) approval of their Acceptance Criteria per the BA Governance Gate (`docs/roles/BUSINESS_ANALYST.md`) — that approval is what flips each to `READY_FOR_DESIGN` and hands off to ARCHITECT.
 
 ## Deferred / Not Yet Storied
 Per `docs/requirements/MVP_Scope_Definition.md` §4, these BRD capabilities are explicitly out of MVP scope and have no stories in this map: multi-source integration framework, full data-quality/lineage dashboards, outage management, weather correlation, preventive/condition-based maintenance plans, inventory/procurement, formal safety/LOTO workflow, GPS-based live crew tracking/route optimization, analytics/KPI dashboards/AI features beyond explainability constraints, document versioning, multi-tenant/multi-region support.

@@ -15,6 +15,11 @@ spring:
       runtime_password: ${DB_PASSWORD}
       login_lookup_password: ${DB_LOGIN_PASSWORD}
 
+  # No endpoint takes uploads. Parsing multipart would consume an ingest body before it is retained.
+  servlet:
+    multipart:
+      enabled: false
+
   jpa:
     open-in-view: false
     hibernate:
@@ -24,6 +29,11 @@ eam:
   auth:
     jwt-secret: ${EAM_JWT_SECRET}
     token-ttl: PT1H
+  ingest:
+    source:
+      source-id: ${EAM_SCADA_SOURCE_ID:SCADA-PILOT}
+      tenant-id: ${EAM_SCADA_TENANT_ID:}
+      key: ${EAM_SCADA_KEY:}
   login-lookup:
     username: eam_login_lookup
     password: ${DB_LOGIN_PASSWORD}
