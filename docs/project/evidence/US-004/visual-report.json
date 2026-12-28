@@ -1,6 +1,6 @@
 {
   "story": "US-004",
-  "generatedAt": "2026-12-28T22:17:20Z",
+  "generatedAt": "2026-12-28T22:45:01Z",
   "base": "http://localhost:5273",
   "browser": "chromium 159.0.8154.113",
   "tool": "playwright",
@@ -8,8 +8,8 @@
     {
       "name": "events-desktop-dark",
       "file": "events-desktop-dark.png",
-      "sha256": "376f96e7599285e7b493a35da41e6d8b1f8305ee04053c985734056f33ecbfef",
-      "bytes": 32747,
+      "sha256": "e696c623fba41887f7575b55fab7ac645723d26242c2ad2ca36aad531a364dc3",
+      "bytes": 32677,
       "width": 1280,
       "height": 800,
       "theme": "dark",
@@ -21,8 +21,8 @@
     {
       "name": "events-desktop-light",
       "file": "events-desktop-light.png",
-      "sha256": "02265b4e26e03b4f40d09c1094a847fa4a882033f8d9700a86b76d0d057cdf4b",
-      "bytes": 32032,
+      "sha256": "8e74bfb34c1521932d9c57c670c0547797067948f3e85e743d1f1a6ecf93b98f",
+      "bytes": 32016,
       "width": 1280,
       "height": 800,
       "theme": "light",
@@ -34,8 +34,8 @@
     {
       "name": "events-mobile-dark",
       "file": "events-mobile-dark.png",
-      "sha256": "48558066eac1f001a35e3db1d79f68802fe243479609263bc52aac4fb6d61ca2",
-      "bytes": 29182,
+      "sha256": "487e1683e58cae8a7bb70bda72488e581058bb5ef6fc35be318d46a36872e8e6",
+      "bytes": 29222,
       "width": 390,
       "height": 800,
       "theme": "dark",
@@ -47,8 +47,8 @@
     {
       "name": "events-mobile-light",
       "file": "events-mobile-light.png",
-      "sha256": "cc0fcc80832e292f30bc1dcbd7ef5bab7dd9f6e82c2f112c776f239dd61f626a",
-      "bytes": 28218,
+      "sha256": "ac6d8a6f62e01c38b707b970ea50a5a5cd33bd2208261f2bbc68162480fa0a4e",
+      "bytes": 28365,
       "width": 390,
       "height": 800,
       "theme": "light",
