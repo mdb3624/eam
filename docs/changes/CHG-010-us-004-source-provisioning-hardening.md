@@ -19,5 +19,5 @@
 **Decision (owner, 2026-12-28):** option 1, inside US-004. The disable rule and the never-revive rule are approved, including that an instance started without the three variables disables the key.
 **Fix:** source id and tenant are checked before anything changes; disable and upsert are one transaction under an advisory lock; each disabled source is logged. Tests in `SourceProvisionerIT`.
 
-**Status:** CHG-010 FIXED in US-004, awaiting REVIEWER verification
+**Status:** CHG-010 CLOSED, fixed in US-004 and verified by REVIEWER 2026-12-28
 **Assign to:** LIBRARIAN

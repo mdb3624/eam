@@ -14,5 +14,5 @@
 **Decision (owner, 2026-12-28):** option 1, inside US-004.
 **Fix:** the ingest endpoint and its errors always answer JSON. Real-server test in `IngestServerIT`.
 
-**Status:** CHG-011 FIXED in US-004, awaiting REVIEWER verification
+**Status:** CHG-011 CLOSED, fixed in US-004 and verified by REVIEWER 2026-12-28
 **Assign to:** LIBRARIAN
