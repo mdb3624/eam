@@ -2,7 +2,9 @@
 
 **Epic:** EPIC-02 Integration & Events
 **Actor:** Maria Alvarez, Control-Center Operator (consumer of the normalized event downstream)
-**Status:** DRAFT — awaiting story owner approval
+**Status:** READY_FOR_DESIGN
+**Size:** M — 4 ACs
+**Risk:** HIGH — feeds safety alarms
 **Scope:** BACKEND_ONLY
 
 ## User Story
@@ -25,6 +27,11 @@ Scenario: Unparseable raw event does not silently disappear
   Given a raw event fails normalization validation
   When normalization runs
   Then the event is flagged as invalid/failed rather than discarded
+
+Scenario: Out-of-order events are sequenced by event time
+  Given a later event has already been normalized
+  When an earlier event with its own message ID arrives
+  Then both are kept and ordered by event time, not receipt order
 ```
 
 ## Edge Cases
@@ -45,7 +52,7 @@ Scenario: Unparseable raw event does not silently disappear
 |---|---|---|---|---|
 | N/A — backend-only story | N/A | | | |
 
-**BA sign-off:** [x] Mike Barnes — pending story-owner approval of ACs
+**BA sign-off:** [x] Mike Barnes — ACs approved 2026-12-28
 
 ## Decision Log
-- None yet.
+- 2026-12-28 (owner, Slice 01): The mock feed's out-of-order row must get its own message ID (it reuses one, so deduplication drops it). Fix in this story.
