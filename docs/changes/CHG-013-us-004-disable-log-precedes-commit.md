@@ -11,5 +11,9 @@
 
 **Recommendation:** 1 with the next change to `SourceProvisioner`.
 
-**Status:** CHG-013 OPEN (awaiting decision)
+**Decision (owner, 2026-12-29):** option 1, fix now.
+
+**Fix:** the line is written after commit (`SourceProvisioner.logDisabledAfterCommit`). `SourceProvisionerIT.aFailurePartWayRollsBackTheDisabling` failed without the fix and passes with it.
+
+**Status:** CHG-013 CLOSED
 **Assign to:** LIBRARIAN

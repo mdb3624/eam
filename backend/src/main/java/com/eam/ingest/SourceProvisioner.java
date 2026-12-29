@@ -9,6 +9,8 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.nio.charset.StandardCharsets;
@@ -93,11 +95,21 @@ public class SourceProvisioner implements ApplicationRunner {
                             + " WHERE tenant_id = ? AND id = ? AND source_id <> ? AND deleted_at IS NULL"
                             + " RETURNING source_id",
                     rs -> {
-                        LOG.warn("Disabled the key of integration source {} (tenant {}): it is not the configured"
-                                + " source. Its events are kept.", rs.getString("source_id"), source.tenantId());
+                        logDisabledAfterCommit(rs.getString("source_id"), source.tenantId());
                     },
                     IntegrationSourceLookup.DISABLED_KEY_PREFIX + source.id(), source.tenantId(), source.id(), kept);
         }
+    }
+
+    /** A rolled-back start disables nothing, so the line is written only once the change commits. */
+    private void logDisabledAfterCommit(String disabledSourceId, UUID tenant) {
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                LOG.warn("Disabled the key of integration source {} (tenant {}): it is not the configured"
+                        + " source. Its events are kept.", disabledSourceId, tenant);
+            }
+        });
     }
 
     /** One transaction, and one instance at a time, so a start never leaves the keys half changed. */

@@ -155,7 +155,7 @@ class SourceProvisionerIT extends AbstractPostgresIT {
     }
 
     @Test
-    void aFailurePartWayRollsBackTheDisabling() throws Exception {
+    void aFailurePartWayRollsBackTheDisabling(CapturedOutput output) throws Exception {
         UUID tenantId = tenant();
         String key = newKey();
         provision("SCADA-PILOT", tenantId.toString(), key);
@@ -165,10 +165,14 @@ class SourceProvisionerIT extends AbstractPostgresIT {
             execute("CREATE TRIGGER trg_test_refuse BEFORE INSERT ON eam.integration_sources "
                     + "FOR EACH ROW WHEN (NEW.source_id = 'REFUSED') EXECUTE FUNCTION eam.test_refuse()");
 
+            int beforeFailure = output.getAll().length();
+
             assertThatThrownBy(() -> provision("REFUSED", tenantId.toString(), newKey()))
                     .hasMessageContaining("refused");
 
             assertThat(accepted(key)).isTrue();
+            // CHG-013: nothing was disabled, so nothing may say it was.
+            assertThat(output.getAll().substring(beforeFailure)).doesNotContain("Disabled the key");
         } finally {
             execute("DROP TRIGGER IF EXISTS trg_test_refuse ON eam.integration_sources");
             execute("DROP FUNCTION eam.test_refuse()");
