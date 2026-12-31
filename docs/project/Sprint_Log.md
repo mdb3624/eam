@@ -132,3 +132,9 @@ Owned by LIBRARIAN. Append-only decision/status log.
 ## 2026-12-31 - CHG-014 moved to INF-008
 
 - **Decision (owner):** the stale-evidence gap (CHG-014) gets its own infrastructure story, INF-008 (DRAFT, not scheduled). US-004 carries no open work from it.
+
+## 2026-12-31 - US-004 REVIEW_PASSED
+
+- **Review:** REVIEWER PASS and VISUAL PASS at 56bc0b3, CI green. Backend 34 unit + 111 integration (2 opt-in skips), branch 118/124; frontend 86 tests. Rows in `gate_log.csv`.
+- **Change requests:** CHG-010, CHG-011, CHG-013 closed; CHG-012 moved to US-022; CHG-014 moved to INF-008; CHG-009 fixed, closes at merge.
+- **Open:** CHG-015 (low, database role docs), awaiting the owner. Blocks DONE.

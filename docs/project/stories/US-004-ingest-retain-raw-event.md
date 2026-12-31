@@ -2,7 +2,7 @@
 
 **Epic:** EPIC-02 Integration & Events
 **Actor:** Sam Whitfield, System Administrator (owns the integration); benefits Maria Alvarez downstream
-**Status:** CODE_REVIEW
+**Status:** REVIEW_PASSED
 **Size:** M — 5 ACs
 **Risk:** HIGH — accepts data from outside and feeds safety alarms
 **Scope:** FULL_STACK
