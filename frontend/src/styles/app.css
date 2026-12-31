@@ -568,3 +568,35 @@ input[aria-invalid='true'] {
     flex-direction: column;
   }
 }
+
+/* Integration adapter (US-004) */
+.adapter-card {
+  max-width: 560px;
+}
+
+.adapter-card h2 {
+  font-size: var(--fs-lg);
+  margin: 0 0 var(--s4);
+}
+
+.adapter-stats {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s4);
+  margin: 0;
+}
+
+.adapter-stats dd {
+  margin: var(--s1) 0 0;
+}
+
+.adapter-count {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .adapter-stats {
+    grid-template-columns: 1fr;
+  }
+}

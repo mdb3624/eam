@@ -1,0 +1,393 @@
+{
+  "_comment": "HFD evidence plan for US-004. Backend-only ACs (1,2,4,5) are proven by integration tests; the event count on this screen is their visible outcome.",
+  "themeStorageKey": "eam.theme",
+  "tokenStorageKey": "eam.token",
+  "tokenStorage": "sessionStorage",
+  "loginPath": "/login",
+  "requirements": {
+    "desktopMinWidth": 1024,
+    "mobileMaxWidth": 480,
+    "themes": [
+      "dark",
+      "light"
+    ]
+  },
+  "shots": [
+    {
+      "name": "events-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Events received",
+      "covers": [
+        "AC3",
+        "state:events-received",
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5"
+      ]
+    },
+    {
+      "name": "events-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Events received",
+      "covers": [
+        "AC3",
+        "state:events-received"
+      ]
+    },
+    {
+      "name": "events-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Events received",
+      "covers": [
+        "AC3",
+        "state:events-received"
+      ]
+    },
+    {
+      "name": "events-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Events received",
+      "covers": [
+        "AC3",
+        "state:events-received"
+      ]
+    },
+    {
+      "name": "no-events-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "adminempty",
+      "expectText": "No events received yet",
+      "covers": [
+        "state:no-events"
+      ]
+    },
+    {
+      "name": "no-events-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "adminempty",
+      "expectText": "No events received yet",
+      "covers": [
+        "state:no-events"
+      ]
+    },
+    {
+      "name": "no-events-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "adminempty",
+      "expectText": "No events received yet",
+      "covers": [
+        "state:no-events"
+      ]
+    },
+    {
+      "name": "no-events-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "adminempty",
+      "expectText": "No events received yet",
+      "covers": [
+        "state:no-events"
+      ]
+    },
+    {
+      "name": "no-source-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "adminnone",
+      "expectText": "No source is configured",
+      "covers": [
+        "state:no-source"
+      ]
+    },
+    {
+      "name": "no-source-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "adminnone",
+      "expectText": "No source is configured",
+      "covers": [
+        "state:no-source"
+      ]
+    },
+    {
+      "name": "no-source-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "adminnone",
+      "expectText": "No source is configured",
+      "covers": [
+        "state:no-source"
+      ]
+    },
+    {
+      "name": "no-source-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "adminnone",
+      "expectText": "No source is configured",
+      "covers": [
+        "state:no-source"
+      ]
+    },
+    {
+      "name": "loading-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Loading...",
+      "covers": [
+        "state:loading"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "hang": true
+      }
+    },
+    {
+      "name": "loading-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Loading...",
+      "covers": [
+        "state:loading"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "hang": true
+      }
+    },
+    {
+      "name": "loading-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Loading...",
+      "covers": [
+        "state:loading"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "hang": true
+      }
+    },
+    {
+      "name": "loading-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Loading...",
+      "covers": [
+        "state:loading"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "hang": true
+      }
+    },
+    {
+      "name": "load-error-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Something went wrong. Try again.",
+      "covers": [
+        "state:load-error"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "status": 500
+      }
+    },
+    {
+      "name": "load-error-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Something went wrong. Try again.",
+      "covers": [
+        "state:load-error"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "status": 500
+      }
+    },
+    {
+      "name": "load-error-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "admin",
+      "expectText": "Something went wrong. Try again.",
+      "covers": [
+        "state:load-error"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "status": 500
+      }
+    },
+    {
+      "name": "load-error-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "admin",
+      "expectText": "Something went wrong. Try again.",
+      "covers": [
+        "state:load-error"
+      ],
+      "route": {
+        "url": "**/api/v1/integration/status",
+        "status": 500
+      }
+    },
+    {
+      "name": "access-denied-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "operator",
+      "expectText": "You do not have access to this screen.",
+      "covers": [
+        "state:access-denied"
+      ]
+    },
+    {
+      "name": "access-denied-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "operator",
+      "expectText": "You do not have access to this screen.",
+      "covers": [
+        "state:access-denied"
+      ]
+    },
+    {
+      "name": "access-denied-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "operator",
+      "expectText": "You do not have access to this screen.",
+      "covers": [
+        "state:access-denied"
+      ]
+    },
+    {
+      "name": "access-denied-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "operator",
+      "expectText": "You do not have access to this screen.",
+      "covers": [
+        "state:access-denied"
+      ]
+    },
+    {
+      "name": "session-expired-desktop-dark",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "token": "expired",
+      "expectText": "Your session expired. Sign in again.",
+      "covers": [
+        "state:session-expired"
+      ]
+    },
+    {
+      "name": "session-expired-desktop-light",
+      "path": "/admin",
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "token": "expired",
+      "expectText": "Your session expired. Sign in again.",
+      "covers": [
+        "state:session-expired"
+      ]
+    },
+    {
+      "name": "session-expired-mobile-dark",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "dark",
+      "token": "expired",
+      "expectText": "Your session expired. Sign in again.",
+      "covers": [
+        "state:session-expired"
+      ]
+    },
+    {
+      "name": "session-expired-mobile-light",
+      "path": "/admin",
+      "width": 390,
+      "height": 800,
+      "theme": "light",
+      "token": "expired",
+      "expectText": "Your session expired. Sign in again.",
+      "covers": [
+        "state:session-expired"
+      ]
+    }
+  ]
+}

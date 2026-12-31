@@ -15,6 +15,10 @@
 //
 // A shot may carry "steps" to reach interactive states (error banners etc.):
 //   { "fill": "<data-testid>", "value": "text" }  |  { "click": "<data-testid>" }  |  { "press": "Enter" }
+//
+// A shot may carry "route" to show a state the real stack cannot produce on demand:
+//   { "url": "**/api/...", "status": 500 }  answers with that status
+//   { "url": "**/api/...", "hang": true }   never answers (loading state)
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -115,6 +119,10 @@ for (const shot of config.shots) {
       ([store, k, v]) => window[store].setItem(k, v),
       [tokenStore, config.tokenStorageKey, tokens[shot.token]],
     );
+  }
+
+  if (shot.route) {
+    await page.route(shot.route.url, (route) => (shot.route.hang ? undefined : route.fulfill({ status: shot.route.status })));
   }
 
   await page.goto(origin + shot.path, { waitUntil: "load" });

@@ -6,6 +6,7 @@ import { applyTheme, getStoredTheme } from '@/auth/theme'
 import AppShell from '@/components/AppShell'
 import AssetPage from '@/pages/AssetPage'
 import AssetSearchPage from '@/pages/AssetSearchPage'
+import IntegrationAdapterPage from '@/pages/IntegrationAdapterPage'
 import LoginPage from '@/pages/LoginPage'
 import { AccessDenied, Loading, PlaceholderScreen, RequireAnyRole, RequireRole } from '@/pages/Screens'
 
@@ -42,7 +43,7 @@ export default function App() {
             path={ROLE_CONFIG[role].home}
             element={
               <RequireRole role={role}>
-                <PlaceholderScreen role={role} />
+                {role === 'SYSTEM_ADMIN' ? <IntegrationAdapterPage /> : <PlaceholderScreen role={role} />}
               </RequireRole>
             }
           />
