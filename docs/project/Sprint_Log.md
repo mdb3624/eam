@@ -128,3 +128,7 @@ Owned by LIBRARIAN. Append-only decision/status log.
 - **Done locally (not pushed):** CHG-009 favicon fix brought into the US-004 branch; CHG-013 closed (log written after commit).
 - **Review:** REVIEWER BLOCK on process only. No code defect; CI has not run on the new commits. US-004 stays CODE_REVIEW.
 - **Open:** CHG-014 (stale-evidence check ignores frontend files outside `src/`), awaiting the owner. It must be decided before US-004 can be DONE.
+
+## 2026-12-31 - CHG-014 moved to INF-008
+
+- **Decision (owner):** the stale-evidence gap (CHG-014) gets its own infrastructure story, INF-008 (DRAFT, not scheduled). US-004 carries no open work from it.
